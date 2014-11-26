@@ -1,8 +1,8 @@
-**1.SharePoint version using JavaScript:**
+**1.Finding SharePoint version using JavaScript:**
 
 `_spPageContextInfo.webUIVersion`
 
-**2. Two most useful JavaScript objects provide by SharePoint:**
+**2. Two most useful JavaScript objects provided by SharePoint:**
 
 ` ctx, _spPageContextInfo`
 
