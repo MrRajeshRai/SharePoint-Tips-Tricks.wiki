@@ -127,7 +127,7 @@ Example:
         }
 
 
-**CAML Query for getting data from managed metada columns of a list in SharePoint**
+**5.CAML Query filter on managed metada column of a list in SharePoint**
 
 `SP.SOD.executeFunc('sp.js', 'SP.ClientContext', function() {`
          `var documentURL = window.location.protocol + '//' + window.location.host + '/';`
