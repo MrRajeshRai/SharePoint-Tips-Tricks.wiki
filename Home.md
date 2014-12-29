@@ -125,3 +125,37 @@ Example:
         });
         return titleString ;
         }
+
+
+**CAML Query for getting data from managed metada columns of a list in SharePoint**
+
+`SP.SOD.executeFunc('sp.js', 'SP.ClientContext', function() {`
+         `var documentURL = window.location.protocol + '//' + window.location.host + '/';`
+
+         `var clientContext = new SP.ClientContext(documentURL);`
+         `var oList = clientContext.get_web().get_lists().getByTitle('ListName');`
+
+
+         `var camlQuery = new SP.CamlQuery();`
+         `camlQuery.set_viewXml('<View><Query><Where>' +`
+             `'<Eq><FieldRef Name="Audience" /><Value Type="TaxonomyFieldType">Business User</Value></Eq>' +   `
+             `'</Where></Query></View>');`
+
+         `this.collListItem = oList.getItems(camlQuery);`
+         `clientContext.load(collListItem, 'Include(Title, Audience)');`
+         `clientContext.executeQueryAsync(function() {`
+                 `var listItemEnumerator = collListItem.getEnumerator();`
+                 `while (listItemEnumerator.moveNext()) {`
+                     `var oListItem = listItemEnumerator.get_current();`
+                     `var title = oListItem.get_item('Title');`
+                     `var audience = oListItem.get_item('Audience')["Label"];//managed metadata column`
+
+                     `console.log(title + audience);`
+
+                     
+             `},`
+             `function(err) {`
+                 `console.log(err);`
+
+             `});`
+     `});`
