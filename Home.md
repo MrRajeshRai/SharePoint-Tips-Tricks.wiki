@@ -49,9 +49,9 @@
 
 Adding property async:false makes AJAX method synchronous
 
-Example:
+Example: 
 
- $.ajax({
+        $.ajax({
 
         url: "",
 
