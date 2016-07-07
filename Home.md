@@ -47,22 +47,32 @@
 
 **4. How to make JQuery AJAX Method synchronous?**
 
-Adding property `async:false `makes AJAX method synchronous
+Adding property async:false makes AJAX method synchronous
 
 Example:
 
- `$.ajax({`
-        `url: "",`
-        `method: "GET",`
-        `async: false,`
-        `contentType: "application/json;odata=verbose",`
-        `headers: {`
-            `"accept": "application/json; odata=verbose"`
-        `},`
-        `success: function(data) {            `
-        `},`
-        `error: function() {}`
-     `});`
+ $.ajax({
+
+        url: "",
+
+        method: "GET",
+
+        async: false,
+
+        contentType: "application/json;odata=verbose",
+
+        headers: {
+
+            "accept": "application/json; odata=verbose"
+
+        },
+
+        success: function(data) {   
+         
+        },
+        error: function() {}
+
+     });
 
 **5. How to make JSOM method `executeQueryAsync `synchronous using JQuery?**
 
@@ -129,33 +139,46 @@ Example:
 
 **6. CAML Query filter on managed metada column of a list in SharePoint**
 
-`SP.SOD.executeFunc('sp.js', 'SP.ClientContext', function() {`
-         `var documentURL = window.location.protocol + '//' + window.location.host + '/';`
+SP.SOD.executeFunc('sp.js', 'SP.ClientContext', function() {
 
-         `var clientContext = new SP.ClientContext(documentURL);`
-         `var oList = clientContext.get_web().get_lists().getByTitle('ListName');`
+         var documentURL = window.location.protocol + '//' + window.location.host + '/';
+
+         var clientContext = new SP.ClientContext(documentURL);
+
+         var oList = clientContext.get_web().get_lists().getByTitle('ListName');
 
 
-         `var camlQuery = new SP.CamlQuery();`
-         `camlQuery.set_viewXml('<View><Query><Where>' +`
-             `'<Eq><FieldRef Name="Audience" /><Value Type="TaxonomyFieldType">Business User</Value></Eq>' +   `
-             `'</Where></Query></View>');`
+         var camlQuery = new SP.CamlQuery();
 
-         `this.collListItem = oList.getItems(camlQuery);`
-         `clientContext.load(collListItem, 'Include(Title, Audience)');`
-         `clientContext.executeQueryAsync(function() {`
-                 `var listItemEnumerator = collListItem.getEnumerator();`
-                 `while (listItemEnumerator.moveNext()) {`
-                     `var oListItem = listItemEnumerator.get_current();`
-                     `var title = oListItem.get_item('Title');`
-                     `var audience = oListItem.get_item('Audience')["Label"];//managed metadata column`
+         camlQuery.set_viewXml('<View><Query><Where>' +
 
-                     `console.log(title + audience);`
+             '<Eq><FieldRef Name="Audience" /><Value Type="TaxonomyFieldType">Business User</Value></Eq>' +  
+ 
+             '</Where></Query></View>');
 
+         this.collListItem = oList.getItems(camlQuery);
+
+         clientContext.load(collListItem, 'Include(Title, Audience)');
+
+         clientContext.executeQueryAsync(function() {
+
+                 var listItemEnumerator = collListItem.getEnumerator();
+
+                 while (listItemEnumerator.moveNext()) {
+
+                     var oListItem = listItemEnumerator.get_current();
+
+                     var title = oListItem.get_item('Title');
+
+                     var audience = oListItem.get_item('Audience')["Label"];//managed metadata column
+
+                     console.log(title + audience);
                      
-             `},`
-             `function(err) {`
-                 `console.log(err);`
+             },
 
-             `});`
-     `});`
+             function(err) {
+
+                 console.log(err);
+
+             });
+     });
